@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body{
+  margin:0;
+  background: linear-gradient(135deg,#f9d5e5,#cce7ff);
+  color:#111;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+.hidden{display:none;}
+
+.container{
+  min-height:100vh;
+  padding:40px 20px;
+  animation:fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+input{
+  padding:12px;
+  border-radius:20px;
+  border:none;
+  width:200px;
+  text-align:center;
+}
+
+button{
+  padding:12px 28px;
+  border-radius:30px;
+  border:none;
+  background: linear-gradient(135deg,#ec4899,#f472b6);
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 15px #ec4899;
+}
+
+/* MEMORY */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(4,80px);
+  gap:15px;
+  justify-content:center;
+  margin-top:30px;
+}
+
+.card{
+  width:80px;
+  height:80px;
+  background:rgba(255,255,255,0.2);
+  border-radius:15px;
+  cursor:pointer;
+}
+
+.card img{
+  width:100%;
+  height:100%;
+  border-radius:15px;
+  display:none;
+}
+
+/* PUZZLE */
+#puzzleBoard{
+  display:grid;
+  grid-template-columns:repeat(3,90px);
+  gap:4px;
+  justify-content:center;
+  margin:30px auto;
+}
+
+.piece{
+  width:90px;
+  height:90px;
+  background-size:270px 270px;
+  border-radius:8px;
+  cursor:grab;
+}
+
+.dropzone{
+  width:90px;
+  height:90px;
+  border:2px dashed rgba(0,0,0,0.2);
+  border-radius:8px;
+}
+
+/* STORY SWIPE */
+#story{overflow:hidden;}
+.story-track{
+  display:flex;
+  width:500%;
+  transition:transform 0.4s ease;
+}
+
+.story-card{
+  width:100vw;
+  padding:20px;
+  flex-shrink:0;
+  border-radius:18px;
+  box-sizing:border-box;
+}
+
+/* Different colors per card */
+.story-card:nth-child(1){background:#ffe5ec;}
+.story-card:nth-child(2){background:#e0f7fa;}
+.story-card:nth-child(3){background:#fff3cd;}
+.story-card:nth-child(4){background:#e8f5e9;}
+.story-card:nth-child(5){background:#fce4ec;}
+
+.story-card img, video{
+  width:260px;
+  max-width:90%;
+  border-radius:18px;
+  margin-bottom:10px;
+}
+
+/* HEARTS */
+#hearts span{
+  position:absolute;
+  animation:floatUp 1.5s ease forwards;
+  font-size:22px;
+}
+
+@keyframes floatUp{
+  from{opacity:1;transform:translateY(0);}
+  to{opacity:0;transform:translateY(-90px);}
+}
+
+/* RESPONSIVE */
+@media(min-width:768px){
+  .cards{grid-template-columns:repeat(4,100px);}
+  .card{width:100px;height:100px;}
+  #puzzleBoard{grid-template-columns:repeat(3,110px);}
+  .piece,.dropzone{width:110px;height:110px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="container" id="login">
+  <h2>🎁 Birthday Access</h2>
+  <p>ce teko gapo passwordnyaa</p>
+  <input type="password" id="password" placeholder="DDMMYYYY">
+  <br><br>
+  <button onclick="checkPassword()">Unlock</button>
+</div>
+
+<!-- MEMORY -->
+<div class="container hidden" id="memory">
+  <h2>🧠 Memory Game</h2>
+  <p>Match all cards</p>
+  <div class="cards" id="memoryBoard"></div>
+</div>
+
+<!-- PUZZLE -->
+<div class="container hidden" id="puzzle">
+  <h2>🧩 Complete The Puzzle</h2>
+  <p>Drag the pieces to correct place</p>
+  <p>saje pilih gambar ni sebab saya sukaa matchaa</p>
+  <div id="puzzleBoard"></div>
+</div>
+
+<!-- STORY -->
+<div class="container hidden" id="story">
+  <div class="story-track" id="storyTrack">
+
+    <div class="story-card">
+      <h2>💌 Birthday Wish</h2>
+      <p>Happy Birthday to the person who randomly came into my life! "I hope your days are filled with moments of peace, joy, and little surprises that make you smile. May you always find the strength to face challenges, the courage to chase your dreams, and the wisdom to appreciate the small things in life. I wish for you to be surrounded by people who lift you up and support you, and that every effort you make, no matter how small, brings you closer to the happiness you truly deserve. May you find clarity when life feels confusing, patience when things take longer than expected, and a sense of calm when everything seems overwhelming. I hope you never lose sight of the dreams that make your heart light up, and that you always find inspiration in unexpected places. May laughter come easily, kindness flow freely around you, and may each day leave you with a sense of gratitude and hope for what’s yet to come. And through it all, may you quietly notice how much you are capable of, and how much goodness life has waiting for you at every turn."💖</p>
+    </div>
+
+    <div class="story-card">
+      <img src="images/imgcard.jpg">
+      <p>This memory always makes me smile… honestly, moments like this with you are my favorite little happiness ever.✨</p>
+    </div>
+
+    <div class="story-card">
+      <h2>dalam english hari miggu is weekend tapi kalau cintaku padamu will never end😝</h2>
+      <p>btw, apa beza awak dengan math??</p>
+      <button onclick="revealAnswer()">Tap to know why</button>
+      <p id="answer" class="hidden">Math complicated but you complete my heart💖</p>
+      <div id="hearts"></div>
+    </div>
+
+    <div class="story-card">
+      <video controls>
+        <source src="images/timelapse.mp4" type="video/mp4">
+      </video>
+      <p>Time passes, memories stay 💕</p>
+    </div>
+
+    <div class="story-card">
+      <h2>last but not least! hepyy birthdayyy🎂 </h2>
+      <p>"And may all the best things sneak their way to you… and hopefully next birthday we can celebrate together… and the one after that too… honestly, I wouldn’t mind if we kept finding reasons to celebrate more and more, just because it’d be fun with you around." 🎉</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* PASSWORD */
+const correctPassword="010213";
+function checkPassword(){
+  if(password.value===correctPassword){
+    login.classList.add("hidden");
+    memory.classList.remove("hidden");
+    startMemory();
+  }else alert("Wrong password 😝");
+}
+
+/* MEMORY GAME */
+const imgs=["img1.jpg","img2.jpg","img3.jpg","img4.jpg","img5.jpg"];
+let data=[...imgs,...imgs].sort(()=>Math.random()-0.5);
+let first=null,lock=false,matched=0;
+
+function startMemory(){
+  memoryBoard.innerHTML="";
+  data.forEach(img=>{
+    const c=document.createElement("div");
+    c.className="card";
+    c.innerHTML=`<img src="images/${img}">`;
+    c.onclick=()=>flip(c);
+    memoryBoard.appendChild(c);
+  });
+}
+
+function flip(card){
+  if(lock||card.classList.contains("done")) return;
+  card.querySelector("img").style.display="block";
+  if(!first) first=card;
+  else{
+    lock=true;
+    if(first.innerHTML===card.innerHTML){
+      first.classList.add("done");
+      card.classList.add("done");
+      matched++;
+      reset();
+      if(matched===imgs.length){
+        setTimeout(()=>{
+          memory.classList.add("hidden");
+          puzzle.classList.remove("hidden");
+          startPuzzle();
+        },600);
+      }
+    }else{
+      setTimeout(()=>{
+        first.querySelector("img").style.display="none";
+        card.querySelector("img").style.display="none";
+        reset();
+      },700);
+    }
+  }
+}
+function reset(){first=null;lock=false;}
+
+/* PUZZLE */
+const board=document.getElementById("puzzleBoard");
+function startPuzzle(){
+  board.innerHTML="";
+  for(let i=0;i<9;i++){
+    const d=document.createElement("div");
+    d.className="dropzone";
+    d.dataset.index=i;
+    d.ondragover=e=>e.preventDefault();
+    d.ondrop=dropPiece;
+    board.appendChild(d);
+  }
+  [...Array(9).keys()].sort(()=>Math.random()-0.5).forEach(i=>{
+    const p=document.createElement("div");
+    p.className="piece";
+    p.draggable=true;
+    p.dataset.index=i;
+    p.style.backgroundImage="url(images/puzzle.jpg)";
+    p.style.backgroundPosition=`-${(i%3)*90}px -${Math.floor(i/3)*90}px`;
+    p.ondragstart=e=>e.dataTransfer.setData("i",i);
+    board.appendChild(p);
+  });
+}
+function dropPiece(e){
+  const i=e.dataTransfer.getData("i");
+  if(i==this.dataset.index){
+    const p=document.querySelector(`.piece[data-index='${i}']`);
+    this.appendChild(p);
+    p.draggable=false;
+    if(document.querySelectorAll(".piece[draggable='false']").length===9){
+      setTimeout(()=>{
+        puzzle.classList.add("hidden");
+        story.classList.remove("hidden");
+      },600);
+    }
+  }
+}
+
+/* STORY SWIPE */
+let index=0,startX=0;
+const track=document.getElementById("storyTrack");
+
+story.addEventListener("touchstart",e=>startX=e.touches[0].clientX);
+story.addEventListener("touchend",e=>{
+  let diff=e.changedTouches[0].clientX-startX;
+  if(diff<-50 && index<4) index++;
+  if(diff>50 && index>0) index--;
+  track.style.transform=`translateX(-${index*100}vw)`;
+});
+story.addEventListener("mousedown",e=>startX=e.clientX);
+story.addEventListener("mouseup",e=>{
+  let diff=e.clientX-startX;
+  if(diff<-50 && index<4) index++;
+  if(diff>50 && index>0) index--;
+  track.style.transform=`translateX(-${index*100}vw)`;
+});
+
+/* HEARTS */
+function revealAnswer(){
+  answer.classList.remove("hidden");
+  for(let i=0;i<12;i++){
+    const h=document.createElement("span");
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"%";
+    h.style.top="70%";
+    hearts.appendChild(h);
+    setTimeout(()=>h.remove(),1500);
+  }
+}
+</script>
+
+</body>
+</html>
